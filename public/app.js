@@ -124,15 +124,15 @@ function technologyTrend(id,rows,metric,title){
   const s=norm(raw);
   if(/(?:^|[^0-9])5G7(?:_|[^0-9]|$)|N28|700MHZ/.test(raw)||s.includes("5g7"))return "N28 · 700 MHz";
   if(/(?:^|[^0-9])5G21(?:_|[^0-9]|$)|N1(?:_|[^0-9]|$)|2100MHZ/.test(raw)||s.includes("5g21"))return "N1 · 2100 MHz";
-  if(/(?:^|[^0-9])5G26(?:_|[^0-9]|$)|N41|2500MHZ/.test(raw)||s.includes("5g26"))return "N41 · 2500 MHz";
+  if(/(?:^|[^0-9])5G26(?:_|[^0-9]|$)|N41|2500MHZ/.test(raw)||s.includes("5g26"))return "N41 · 2600 MHz";
   // Also accept 5G7/5G21/5G26 as final RAT token in parsed Cell/NE fields.
   const tokens=raw.split(/[^A-Z0-9]+/).filter(Boolean);
   if(tokens.includes("5G7"))return "N28 · 700 MHz";
   if(tokens.includes("5G21"))return "N1 · 2100 MHz";
-  if(tokens.includes("5G26"))return "N41 · 2500 MHz";
+  if(tokens.includes("5G26"))return "N41 · 2600 MHz";
   return null;
  };
- const bandMeta={"N28 · 700 MHz":{color:"#00a884",order:0},"N1 · 2100 MHz":{color:"#3978d4",order:1},"N41 · 2500 MHz":{color:"#e58b25",order:2}};
+ const bandMeta={"N28 · 700 MHz":{color:"#00a884",order:0},"N1 · 2100 MHz":{color:"#3978d4",order:1},"N41 · 2600 MHz":{color:"#e58b25",order:2}};
  const valid=rows.filter(r=>r.tech==="5G"&&r[metric]!==null&&r[metric]!==undefined&&bandOf(r));
  const stamp=r=>r.time.getFullYear()+"-"+String(r.time.getMonth()+1).padStart(2,"0")+"-"+String(r.time.getDate()).padStart(2,"0")+" "+String(r.time.getHours()).padStart(2,"0")+":"+String(r.time.getMinutes()).padStart(2,"0")+":"+String(r.time.getSeconds()).padStart(2,"0");
  const categories=[...new Set(valid.map(stamp))].sort();
