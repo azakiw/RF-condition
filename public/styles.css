@@ -19,3 +19,5 @@
 
 /* RF Condition split charts and degraded location map */
 .rf-map{height:460px;width:100%;border:1px solid #e0e7ed;border-radius:9px;z-index:1}.rf-chart-card{margin-bottom:14px}.rf-chart-card .chart-legend-list{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:560px){.rf-map{height:360px}.rf-chart-card .chart-legend-list{grid-template-columns:1fr}}
+
+.rf-band-trends{margin-top:18px}.rf-band-title{padding:5px 2px 12px}.rf-band-title h3{font-size:15px;margin:0 0 4px}.rf-band-title p{font-size:11px;color:#718094;margin:0}.rf-band-trends .rf-chart-card{margin-bottom:14px}
