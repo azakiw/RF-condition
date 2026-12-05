@@ -14,8 +14,8 @@ function discoRho(a,b){if(a.length<3)return null;const ra=discoRank(a),rb=discoR
 async function discoRenderDynamic(files){
  const host=$('discoDynamicAnalysis');if(!host)return;
  host.innerHTML='<p class="analysis-note">Reading worksheet rows and deriving metrics…</p>';
- const rows=await discoDynamicRows(files);if(!rows.length){host.innerHTML='<div class="analysis-alert">No tabular data rows found in selected workbooks.</div>';return}
- const headers=[...new Set(rows.flatMap(r=>Object.keys(r).filter(k=>!k.startsWith('__'))))];
+ const rows=await discoDynamicRows(files);host.innerHTML='<div class="analysis-alert"><strong>Parser runtime build 2026-12-06n</strong><p>Workbook rows are being evaluated by the current script. If this marker is absent after upload, GitHub Pages/browser is serving a stale JavaScript bundle.</p></div>';if(!rows.length){host.innerHTML='<div class="analysis-alert">No tabular data rows found in selected workbooks.</div>';return}
+ const headers=[...new Set(rows.flatMap(r=>Object.keys(r).filter(k=>!k.startsWith('__'))))];host.insertAdjacentHTML('beforeend','<p class="analysis-note">Runtime rows: '+rows.length+'; distinct source headers: '+headers.length+'; MR rows: '+rows.filter(r=>/MRAnalysis/i.test(String(r.__sheet||''))||/MRAnalysis/i.test(String(r.__file||''))).length+'</p>');
  const mrRows=rows.filter(r=>/MRAnalysis/i.test(String(r.__sheet||''))||/MRAnalysis/i.test(String(r.__file||'')));
  const radioRows=mrRows.length?mrRows:rows;
  const servingRows=radioRows.filter(r=>{const h=headers.find(x=>norm(x)==='measurementobjecttype');return !h||!String(r[h]??'').trim()||/serving/i.test(String(r[h]));});
