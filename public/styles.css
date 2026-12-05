@@ -30,3 +30,5 @@
 
 /* Evidence charts and priority investigation map in Analisa Disco */
 .disco-chart{height:245px;width:100%;min-width:0;background:#fff}.disco-chart-wide{height:330px;width:100%}.disco-priority-map{height:480px;width:100%;border:1px solid #e0e7ed;border-radius:9px;z-index:1}.disco-expanded .analysis-alert p{font-size:13px}.disco-expanded .analysis-stat{min-width:0}.disco-expanded .analysis-stat p{font-size:11px;line-height:1.55;color:#617489;font-weight:400}.disco-expanded .analysis-stat .disco-chart{margin:8px 0 4px}.disco-priority-map .leaflet-popup-content{max-width:330px;overflow-wrap:anywhere;white-space:normal;font-size:12px}@media(max-width:850px){.disco-chart{height:260px}.disco-chart-wide{height:310px}.disco-priority-map{height:390px}}
+
+.disco-dynamic-analysis{display:grid;gap:16px;margin-top:18px}.disco-dynamic-analysis>.panel{margin:0}.disco-dynamic-analysis .analysis-alert{margin-bottom:14px}.disco-dynamic-analysis .analysis-note{line-height:1.55}.disco-dynamic-analysis .disco-chart{min-height:240px}.disco-dynamic-analysis table{width:100%;border-collapse:collapse}.disco-dynamic-analysis td,.disco-dynamic-analysis th{overflow-wrap:anywhere}
