@@ -77,4 +77,21 @@ document.addEventListener('click',function(ev){
  document.querySelectorAll('.dashboard-tab').forEach(b=>b.classList.toggle('active',b===btn));
  ['mobilityPanel','rfConditionPanel','analisaDiscoPanel'].forEach(id=>{const p=document.getElementById(id);if(p)p.hidden=id!==tab;});
 },true);
+</script><script>
+/* Analisa Disco controls resilient binding */
+(function(){
+ const input=document.getElementById('discoFiles'),clear=document.getElementById('discoClear'),label=document.querySelector('label[for="discoFiles"]');
+ if(!input||!clear||!label)return;
+ label.addEventListener('click',function(e){e.stopPropagation();try{input.click()}catch(_){}});
+ clear.addEventListener('click',function(e){
+  e.preventDefault();e.stopImmediatePropagation();
+  input.value='';
+  const summary=document.getElementById('discoUploadSummary'),rows=document.getElementById('discoUploadRows'),status=document.getElementById('discoUploadStatus'),host=document.getElementById('discoDynamicAnalysis');
+  if(summary)summary.innerHTML='';
+  if(rows)rows.innerHTML='<tr><td colspan="5" class="empty">No uploaded files.</td></tr>';
+  if(status)status.textContent='Upload cleared. Select a ZIP or Excel workbook(s).';
+  if(host)host.innerHTML='';
+  document.querySelectorAll('#analisaDiscoPanel > .panel').forEach(p=>{if(!p.classList.contains('disco-upload-panel'))p.hidden=true});
+ });
+})();
 </script></body></html>
