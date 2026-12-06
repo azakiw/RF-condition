@@ -82,7 +82,7 @@ document.addEventListener('click',function(ev){
 (function(){
  const input=document.getElementById('discoFiles'),clear=document.getElementById('discoClear'),label=document.querySelector('label[for="discoFiles"]');
  if(!input||!clear||!label)return;
- label.addEventListener('click',function(e){e.stopPropagation();try{input.click()}catch(_){}});
+ label.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();try{input.click()}catch(_){}});
  clear.addEventListener('click',function(e){
   e.preventDefault();e.stopImmediatePropagation();
   input.value='';
