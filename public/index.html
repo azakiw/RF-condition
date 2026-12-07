@@ -34,4 +34,16 @@
 
 <footer>Radio thresholds: Bad RSRP &lt; -105 dBm · Bad RSRQ &lt; -16 dB. Source: uploaded measurement workbooks.</footer>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script><script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="app.js?v=20261203c"></script><script src="rf-condition.js?v=20261207e"></script></body></html>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script><script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="app.js?v=20261203c"></script><script src="rf-condition.js?v=20261207e"></script><script>
+(function(){
+ function activateTab(tab){
+  if(!['mobilityPanel','rfConditionPanel'].includes(tab))return;
+  document.querySelectorAll('.dashboard-tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+  ['mobilityPanel','rfConditionPanel'].forEach(id=>{const p=document.getElementById(id);if(p)p.hidden=id!==tab;});
+  if(tab==='rfConditionPanel')window.dispatchEvent(new Event('resize'));
+ }
+ document.addEventListener('click',function(e){const b=e.target.closest('.dashboard-tab[data-tab]');if(b){e.preventDefault();activateTab(b.dataset.tab)}});
+ document.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('.dashboard-tab[data-tab]').forEach(b=>b.addEventListener('click',()=>activateTab(b.dataset.tab)));activateTab(document.querySelector('.dashboard-tab.active')?.dataset.tab||'mobilityPanel')});
+ window.addEventListener('load',()=>activateTab(document.querySelector('.dashboard-tab.active')?.dataset.tab||'mobilityPanel'));
+})();
+</script></body></html>
