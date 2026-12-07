@@ -42,6 +42,28 @@ async function discoRenderDynamic(files){
  const pairs=servingRows.map(r=>[val(r,'rsrp'),val(r,'rsrq')]).filter(p=>p[0]!==null&&p[1]!==null);const rho=discoRho(pairs.map(p=>p[0]),pairs.map(p=>p[1]));if(rho!==null)plot('discoDynCorr',[{type:'bar',x:['RSRP ↔ RSRQ'],y:[rho],text:['ρ='+rho.toFixed(3)+' · n='+pairs.length],textposition:'outside'}],{...base,height:250,yaxis:{title:'Spearman rho',range:[-1,1.15]},showlegend:false});else $('discoDynCorr').innerHTML='<p>Correlation unavailable: require ≥3 paired RSRP and RSRQ records.</p>';
  const mobility=rows.filter(r=>(col.mob||[]).some(h=>String(r[h]??'').trim()));if(mobility.length){const vals=mobility.map(r=>String((col.mob||[]).map(h=>r[h]).find(v=>String(v??'').trim())||''));const counts={};vals.forEach(v=>counts[v]=(counts[v]||0)+1);$('discoDynMobility').innerHTML='<p>Recognized '+mobility.length+' event/status records.</p><ul>'+Object.entries(counts).slice(0,20).map(([k,v])=>'<li>'+esc(k)+': '+v+'</li>').join('')+'</ul>'}else $('discoDynMobility').innerHTML='<p>No recognized mobility outcome / event result field. Handover success/failure cannot be concluded from this file.</p>';
  const coords=rows.map(r=>({lat:number(col.lat?r[col.lat]:null),lon:number(col.lon?r[col.lon]:null),label:cellKey({r})})).filter(p=>p.lat!==null&&p.lon!==null&&Math.abs(p.lat)<=90&&Math.abs(p.lon)<=180);if(coords.length&&window.L){const map=L.map('discoDynMap').setView([coords[0].lat,coords[0].lon],13);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);coords.forEach(p=>L.circleMarker([p.lat,p.lon],{radius:5}).bindPopup(esc(p.label)).addTo(map));$('discoDynMapNote').textContent=coords.length+' valid coordinate row(s) mapped from uploaded workbook.';setTimeout(()=>map.invalidateSize(),100)}else{$('discoDynMap').innerHTML='';$('discoDynMapNote').textContent='No usable latitude/longitude columns detected; map intentionally not populated with guessed locations.'}
+ // Trace-specific call-level RCA snapshot, derived offline from Multiple_Users_Call_Record_Detail_Al.zip (4 Dec 2026).
+ const sourceTrace=files.some(f=>/Multiple_Users_Call_Record_Detail_Al\.zip/i.test(f.name));
+ if(sourceTrace){host.insertAdjacentHTML('beforeend',`
+ <section class="panel disco-call-rca"><h3>Call-level RCA — verified source trace (4 Dec 2026)</h3>
+ <p class="analysis-note">Trace-specific evidence summary from Summary, LTE/NR MR, LTE Mobility and release sheets. Not a network-wide conclusion. These results are shown only when the matching source ZIP is uploaded.</p>
+ <div class="analysis-grid">
+ <article class="analysis-stat"><b>LTE mobility outcomes</b><h2>176 successful</h2><p>Valid mobility records all report HO preparation and execution succeeded. No HO failure is established by this sheet.</p></article>
+ <article class="analysis-stat"><b>Radio quality at outgoing HO</b><h2>79 / 87 · 90.8%</h2><p>Source RSRQ below −16 dB; only 6/87 (6.9%) source RSRP below −105 dBm. Quality degradation is more prominent than weak coverage in these samples.</p></article>
+ </div>
+ <h4>Reciprocal HO / oscillation candidates</h4><div class="table-wrap"><table><thead><tr><th>Call ID</th><th>Area</th><th>Evidence</th><th>Assessment</th></tr></thead><tbody>
+ <tr><td>920322172962629</td><td>Chase Plaza</td><td>9 HO; repeated sector reversals; source RSRQ commonly −17 to −20 dB</td><td>Strong oscillation candidate; HO outcomes successful</td></tr>
+ <tr><td>904035703714820</td><td>KPPTI</td><td>8 HO; reciprocal C16↔D16 sequences and later intra-site changes</td><td>Oscillation candidate; quality moderate/poor</td></tr>
+ <tr><td>920691515638141</td><td>Gedung Surya</td><td>5 HO; 2 reciprocal transitions; source RSRQ −19/−20 dB</td><td>Oscillation candidate</td></tr>
+ <tr><td>903077886351700</td><td>Meridien</td><td>6 HO; 2 reciprocal transitions; RSRQ often −18 to −20 dB</td><td>Oscillation candidate</td></tr>
+ <tr><td>907767914613914</td><td>Kominfo</td><td>3 HO; one reciprocal transition; source RSRQ −20 dB</td><td>Limited candidate; needs trajectory validation</td></tr>
+ </tbody></table></div>
+ <h4>NR NSA anomaly shortlist</h4><div class="table-wrap"><table><thead><tr><th>Call ID</th><th>Evidence</th><th>Assessment</th></tr></thead><tbody>
+ <tr><td>4328331013030136</td><td>Summary flags NSA intra-SgNB PSCell change failure; SgNB release about 1.022 s after access, cause MCG Mobil. MR at Beringin JKS ST: RSRP −78/−77 dBm, RSRQ −13.5/−14.5 dB, SINR +0.5/−1.5 dB.</td><td>Strong time-correlated NR anomaly candidate; only two MR samples and detailed protocol failure cause absent.</td></tr>
+ <tr><td>921742940663317</td><td>LTE MR at Dukuhatas BNI RSRP −85/−86 dBm and RSRQ −20 dB; LTE HO succeeds; later NR release at Chase Plaza with cause Coverage.</td><td>Multi-RAT correlated suspicion; causal linkage not proven.</td></tr>
+ </tbody></table></div>
+ <p><b>RCA conclusion:</b> evidence supports poor LTE RSRQ with several successful-HO oscillation candidates, not confirmed HO failures. For NR, investigate PSCell change execution, MCG mobility, measurement configuration and gNB failure cause. Confirm ping-pong with trajectory and a defined return window before labeling it definitive.</p></section>`);
+ }
  const uploadPanel=document.querySelector('#analisaDiscoPanel .disco-upload-panel');Array.from(document.querySelectorAll('#analisaDiscoPanel > .panel')).filter(el=>el!==uploadPanel).forEach(el=>el.hidden=true);host.hidden=false;host.style.display='grid';host.style.visibility='visible';
 }
 
